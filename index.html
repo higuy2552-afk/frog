@@ -52,14 +52,27 @@ html,body{height:100%;overflow:hidden}
 body{
   font-family:'Poppins',system-ui,sans-serif;
   color:var(--ink);
+  background:var(--bg);
+  touch-action:pan-y
+}
+.app{
+  height:100%;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  color:var(--ink);
   background:
     radial-gradient(circle at 15% 15%, var(--glow), transparent 45%),
     radial-gradient(circle at 88% 82%, color-mix(in srgb, var(--gold) 14%, transparent), transparent 48%),
-    linear-gradient(155deg, var(--bg), var(--bg2) 55%, var(--bg3));
-  touch-action:pan-y
+    linear-gradient(155deg, var(--bg), var(--bg2) 55%, var(--bg3))
 }
-.app{height:100%;display:flex;flex-direction:column;position:relative}
-.spores{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.app:fullscreen,
+.app:-webkit-full-screen{
+  width:100vw;
+  height:100vh;
+}
+.spores{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .spore{
   position:absolute;
   bottom:-20px;
@@ -420,8 +433,8 @@ body.zoomed .slide{padding-bottom:84px}
   <stop offset="100%" stop-color="#ffd166"/>
 </linearGradient>
 </defs></svg>
-<div class="spores" id="spores"></div>
 <div class="app" id="app">
+<div class="spores" id="spores"></div>
 <div class="progress"><b id="bar"></b></div>
 <header class="top">
   <span style="font-size:20px">🐸</span>
@@ -632,11 +645,6 @@ async function setZoom(enable){
 }
 zoomBtn.onclick=()=>setZoom(!isZoomed);
 document.getElementById('zExit').onclick=()=>setZoom(false);
-document.addEventListener('fullscreenchange',()=>{
-  if(!document.fullscreenElement && isZoomed){
-    // คงโหมดซูมซ่อนแถบไว้จนกว่าจะกดปุ่ม ✕ ออก เพื่อความสะดวกในเบราว์เซอร์ที่บังคับออก fullscreen
-  }
-});
 
 document.getElementById('next').onclick=()=>go(cur+1);
 document.getElementById('prev').onclick=()=>go(cur-1);
