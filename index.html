@@ -11,17 +11,17 @@
   --bg2:#0b2821;
   --bg3:#12382e;
   --ink:#f2fbf5;
-  --muted:#a6c7b8;
+  --muted:#c4ddd1;
   --green:#6ee79c;
   --teal:#38e8d6;
   --gold:#ffd166;
   --o2:#5ec2ff;
   --co2:#ff758f;
-  --card:rgba(255,255,255,.065);
-  --card-hover:rgba(255,255,255,.11);
-  --line:rgba(255,255,255,.15);
-  --bar:rgba(5,20,17,.72);
-  --glow:rgba(56,232,214,.16);
+  --card:rgba(6,22,18,.62);
+  --card-hover:rgba(12,38,31,.78);
+  --line:rgba(255,255,255,.18);
+  --bar:rgba(5,20,17,.78);
+  --scrim:rgba(5,20,17,.25);
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px)
@@ -33,17 +33,17 @@
     --bg2:#d6f0e2;
     --bg3:#c5e8d8;
     --ink:#0f291e;
-    --muted:#3f6150;
+    --muted:#2c4b3c;
     --green:#168a4b;
     --teal:#088b82;
     --gold:#b57900;
     --o2:#1474d2;
     --co2:#d63354;
-    --card:rgba(255,255,255,.78);
-    --card-hover:rgba(255,255,255,.95);
-    --line:rgba(15,41,30,.15);
-    --bar:rgba(238,250,242,.82);
-    --glow:rgba(22,138,75,.14);
+    --card:rgba(255,255,255,.76);
+    --card-hover:rgba(255,255,255,.92);
+    --line:rgba(15,41,30,.18);
+    --bar:rgba(238,250,242,.84);
+    --scrim:rgba(238,250,242,.25);
     color-scheme:light
   }
 }
@@ -62,10 +62,22 @@ body{
   flex-direction:column;
   position:relative;
   color:var(--ink);
+  background-color:var(--bg);
+  background-image:url("https://i.postimg.cc/qqBV9ZkZ/CADCC157-9685-4E77-A7A7-D8C5CBF7D05E.gif");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
+.app::before{
+  content:'';
+  position:fixed;
+  inset:0;
   background:
-    radial-gradient(circle at 15% 15%, var(--glow), transparent 45%),
-    radial-gradient(circle at 88% 82%, color-mix(in srgb, var(--gold) 14%, transparent), transparent 48%),
-    linear-gradient(155deg, var(--bg), var(--bg2) 55%, var(--bg3))
+    radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--teal) 14%, transparent), transparent 60%),
+    linear-gradient(155deg, var(--scrim), color-mix(in srgb, var(--bg2) 30%, transparent));
+  pointer-events:none;
+  z-index:0
 }
 .app:fullscreen,
 .app:-webkit-full-screen{
@@ -79,7 +91,7 @@ body{
   border-radius:50%;
   background:radial-gradient(circle at 35% 35%, var(--teal), var(--green) 60%, transparent 75%);
   box-shadow:0 0 12px color-mix(in srgb, var(--teal) 45%, transparent);
-  opacity:.55;
+  opacity:.5;
   animation:up linear infinite
 }
 @keyframes up{to{transform:translate(var(--dx),-110vh);opacity:0}}
@@ -110,17 +122,17 @@ body{
   font-weight:600;
   color:var(--gold);
   letter-spacing:1.2px;
-  background:color-mix(in srgb, var(--gold) 12%, transparent);
+  background:color-mix(in srgb, var(--gold) 14%, transparent);
   padding:4px 10px;
   border-radius:999px;
-  border:1px solid color-mix(in srgb, var(--gold) 28%, transparent);
+  border:1px solid color-mix(in srgb, var(--gold) 30%, transparent);
   white-space:nowrap
 }
 .zoom-btn{
   font:600 12px 'Poppins',sans-serif;
   color:var(--ink);
-  background:color-mix(in srgb, var(--teal) 14%, var(--card));
-  border:1px solid color-mix(in srgb, var(--teal) 35%, var(--line));
+  background:color-mix(in srgb, var(--teal) 16%, var(--card));
+  border:1px solid color-mix(in srgb, var(--teal) 38%, var(--line));
   border-radius:999px;
   padding:6px 12px;
   min-height:34px;
@@ -131,7 +143,7 @@ body{
   white-space:nowrap;
   transition:.2s
 }
-.zoom-btn:hover{border-color:var(--teal);background:color-mix(in srgb, var(--teal) 24%, var(--card))}
+.zoom-btn:hover{border-color:var(--teal);background:color-mix(in srgb, var(--teal) 26%, var(--card))}
 .zoom-btn:active{transform:scale(.95)}
 
 .deck{flex:1;position:relative;z-index:1;min-height:0}
@@ -165,19 +177,42 @@ h2{font-size:clamp(24px,3.8vw,46px);font-weight:700}
 .uline{display:block;width:200px;height:12px;margin:8px 0 20px}
 .uline path{fill:none;stroke:url(#uGrad);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320;transition:stroke-dashoffset 1s .3s}
 .active .uline path{stroke-dashoffset:0}
-.hl{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--gold) 36%,transparent) 0);padding:0 2px;border-radius:3px}
+.hl{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--gold) 38%,transparent) 0);padding:0 2px;border-radius:3px}
 .rise{opacity:0;transform:translateY(22px)}
 .active .rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
 @keyframes rise{to{opacity:1;transform:none}}
 .grid{display:grid;gap:22px}
 .g2{grid-template-columns:1fr 1fr;align-items:center}
+
+/* --- NEW: Thin frame for informative text --- */
+.info-frame {
+  background: color-mix(in srgb, var(--bg) 65%, transparent);
+  border: 1px solid color-mix(in srgb, var(--teal) 25%, var(--line));
+  border-radius: 20px;
+  padding: 24px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+.info-frame .kicker { margin-bottom: 4px; }
+.info-frame .uline { margin-top: 4px; }
+.info-frame .sub { margin-bottom: 0; }
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]) .info-frame {
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    border-color: color-mix(in srgb, var(--teal) 20%, var(--line));
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  }
+}
+/* ------------------------------------------- */
+
 .card{
   background:var(--card);
   border:1px solid var(--line);
   border-radius:20px;
   padding:20px;
-  backdrop-filter:blur(10px);
-  box-shadow:0 12px 30px rgba(0,0,0,.12);
+  backdrop-filter:blur(12px);
+  box-shadow:0 12px 30px rgba(0,0,0,.18);
   transition:transform .25s,border-color .25s,background .25s
 }
 .card h4{font-size:16px;font-weight:600;color:var(--green);margin-bottom:6px}
@@ -204,8 +239,9 @@ h2{font-size:clamp(24px,3.8vw,46px);font-weight:700}
   letter-spacing:2px;
   text-transform:uppercase;
   color:var(--gold);
-  background:color-mix(in srgb, var(--gold) 10%, transparent);
-  border:1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+  background:var(--card);
+  backdrop-filter:blur(10px);
+  border:1px solid color-mix(in srgb, var(--gold) 35%, var(--line));
   border-radius:999px;
   padding:7px 15px
 }
@@ -214,8 +250,8 @@ h2{font-size:clamp(24px,3.8vw,46px);font-weight:700}
   border:1px solid var(--line);
   border-radius:22px;
   padding:14px;
-  backdrop-filter:blur(10px);
-  box-shadow:0 16px 36px rgba(0,0,0,.16)
+  backdrop-filter:blur(12px);
+  box-shadow:0 16px 36px rgba(0,0,0,.22)
 }
 .viz svg{width:100%;height:auto;display:block}
 .vl{font-size:11px;font-weight:500;fill:var(--muted);font-family:'Poppins',sans-serif;letter-spacing:.8px}
@@ -224,6 +260,7 @@ h2{font-size:clamp(24px,3.8vw,46px);font-weight:700}
   font:500 12px 'Poppins',sans-serif;
   color:var(--ink);
   background:var(--card);
+  backdrop-filter:blur(10px);
   border:1px solid var(--line);
   border-radius:999px;
   padding:9px 16px;
@@ -245,7 +282,8 @@ h2{font-size:clamp(24px,3.8vw,46px);font-weight:700}
   margin-top:14px;
   padding:14px 16px;
   border-left:3.5px solid var(--gold);
-  background:linear-gradient(90deg, color-mix(in srgb, var(--gold) 10%, transparent), var(--card));
+  background:linear-gradient(90deg, color-mix(in srgb, var(--gold) 14%, transparent), var(--card));
+  backdrop-filter:blur(12px);
   border-radius:0 14px 14px 0;
   font-size:14px;
   line-height:1.6
@@ -282,8 +320,8 @@ h2{font-size:clamp(24px,3.8vw,46px);font-weight:700}
   border:1px solid var(--line);
   border-radius:24px;
   padding:clamp(20px,3.5vw,32px);
-  backdrop-filter:blur(12px);
-  box-shadow:0 18px 40px rgba(0,0,0,.18)
+  backdrop-filter:blur(14px);
+  box-shadow:0 18px 40px rgba(0,0,0,.22)
 }
 .makers-label{
   display:inline-block;
@@ -343,6 +381,7 @@ h2{font-size:clamp(24px,3.8vw,46px);font-weight:700}
   color:var(--ink);
   cursor:pointer;
   background:var(--card);
+  backdrop-filter:blur(10px);
   border:1px solid var(--line);
   border-radius:999px;
   padding:11px 22px;
@@ -352,7 +391,7 @@ h2{font-size:clamp(24px,3.8vw,46px);font-weight:700}
 .nav:hover{border-color:var(--teal);background:var(--card-hover)}
 .nav:active{transform:scale(.95)}
 
-/* Zoom / Focus Mode (ซ่อนหัวเว็บและแถบล่าง มีลูกศรลอยด้านล่าง) */
+/* Zoom / Focus Mode */
 .zoom-arrows{
   display:none;
   position:fixed;
@@ -367,7 +406,7 @@ h2{font-size:clamp(24px,3.8vw,46px);font-weight:700}
   background:var(--bar);
   border:1px solid var(--line);
   backdrop-filter:blur(14px);
-  box-shadow:0 12px 30px rgba(0,0,0,.28)
+  box-shadow:0 12px 30px rgba(0,0,0,.32)
 }
 .z-arr{
   width:42px;
@@ -419,6 +458,7 @@ body.zoomed .slide{padding-bottom:84px}
   .dot{width:8px;height:8px}
   .dot.on{width:20px}
   .zoom-btn{padding:6px 10px;font-size:11px}
+  .info-frame { padding: 18px; }
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
 </style>
@@ -447,12 +487,12 @@ body.zoomed .slide{padding-bottom:84px}
 
 <!-- 1 -->
 <section class="slide active"><div class="inner grid g2">
-<div>
-<div class="kicker rise">Biology • Animal Physiology</div>
-<h1 class="rise" style="--d:.1s">Gas Exchange<br>in Frogs</h1>
-<svg class="uline" viewBox="0 0 260 14"><path d="M4 10 C 60 2, 90 12, 140 7 S 230 3, 256 9"/></svg>
-<p class="sub rise" style="--d:.4s">How amphibians breathe in <span class="hl">water</span> and on <span class="hl">land</span>.</p>
-<span class="badge rise" style="--d:.55s">Swipe or tap Next →</span>
+<div class="info-frame rise" style="--d:.2s">
+  <div class="kicker">Biology • Animal Physiology</div>
+  <h1 class="rise" style="--d:.1s">Gas Exchange<br>in Frogs</h1>
+  <svg class="uline" viewBox="0 0 260 14"><path d="M4 10 C 60 2, 90 12, 140 7 S 230 3, 256 9"/></svg>
+  <p class="sub rise" style="--d:.4s">How amphibians breathe in <span class="hl">water</span> and on <span class="hl">land</span>.</p>
+  <span class="badge rise" style="--d:.55s">Swipe or tap Next →</span>
 </div>
 <div class="viz rise" style="--d:.3s">
 <svg viewBox="0 0 420 260" role="img" aria-label="Frog with oxygen in and carbon dioxide out">
@@ -471,7 +511,7 @@ body.zoomed .slide{padding-bottom:84px}
 <div class="kicker rise">Overview</div>
 <h2 class="rise" style="--d:.1s">Three Main <span class="hl">Respiration Methods</span></h2>
 <svg class="uline" viewBox="0 0 260 14"><path d="M4 10 C 70 3, 110 12, 160 6 S 235 4, 256 9"/></svg>
-<p class="sub rise" style="--d:.25s;max-width:680px">Because frogs live in both water and on land, they have three specialized ways to exchange gases. Tap a card to explore.</p>
+<p class="sub info-frame rise" style="--d:.25s; max-width:680px; margin-bottom: 24px;">Because frogs live in both water and on land, they have three specialized ways to exchange gases. Tap a card to explore.</p>
 <div class="cards">
 <button class="card tap rise" style="--d:.35s" data-go="2"><h4>1 · Cutaneous</h4><p>Through the skin</p><span class="go">EXPLORE →</span></button>
 <button class="card tap rise" style="--d:.47s" data-go="3"><h4>2 · Pulmonary</h4><p>Through the lungs</p><span class="go">EXPLORE →</span></button>
@@ -480,16 +520,17 @@ body.zoomed .slide{padding-bottom:84px}
 
 <!-- 3 -->
 <section class="slide"><div class="inner grid g2">
-<div>
-<div class="kicker rise">Method 1</div>
-<h2 class="rise" style="--d:.1s">Cutaneous Respiration <span class="hl">(Skin)</span></h2>
-<svg class="uline" viewBox="0 0 260 14"><path d="M4 9 C 55 13, 100 2, 150 8 S 225 11, 256 6"/></svg>
-<ul class="bullets">
-<li class="rise" style="--d:.25s"><span><b>Location:</b> the entire surface of the skin.</span></li>
-<li class="rise" style="--d:.35s"><span><b>Mechanism:</b> skin is <span class="hl">thin, moist</span>, and rich in blood capillaries.</span></li>
-<li class="rise" style="--d:.45s"><span><b>Gas exchange:</b> O₂ diffuses from the water or air into the blood; CO₂ diffuses out.</span></li>
-<li class="rise" style="--d:.55s"><span><b>Importance:</b> primary method <span class="hl">underwater or hibernating</span>.</span></li>
-</ul></div>
+<div class="info-frame rise" style="--d:.2s">
+  <div class="kicker">Method 1</div>
+  <h2 class="rise" style="--d:.1s">Cutaneous Respiration <span class="hl">(Skin)</span></h2>
+  <svg class="uline" viewBox="0 0 260 14"><path d="M4 9 C 55 13, 100 2, 150 8 S 225 11, 256 6"/></svg>
+  <ul class="bullets">
+    <li class="rise" style="--d:.25s"><span><b>Location:</b> the entire surface of the skin.</span></li>
+    <li class="rise" style="--d:.35s"><span><b>Mechanism:</b> skin is <span class="hl">thin, moist</span>, and rich in blood capillaries.</span></li>
+    <li class="rise" style="--d:.45s"><span><b>Gas exchange:</b> O₂ diffuses from the water or air into the blood; CO₂ diffuses out.</span></li>
+    <li class="rise" style="--d:.55s"><span><b>Importance:</b> primary method <span class="hl">underwater or hibernating</span>.</span></li>
+  </ul>
+</div>
 <div class="viz rise" style="--d:.3s" id="skinViz">
 <svg viewBox="0 0 420 260">
 <rect x="0" y="8" width="420" height="52" rx="10" fill="#38e8d6" opacity=".32"/>
@@ -509,16 +550,17 @@ body.zoomed .slide{padding-bottom:84px}
 
 <!-- 4 -->
 <section class="slide"><div class="inner grid g2">
-<div>
-<div class="kicker rise">Method 2</div>
-<h2 class="rise" style="--d:.1s">Pulmonary Respiration <span class="hl">(Lungs)</span></h2>
-<svg class="uline" viewBox="0 0 260 14"><path d="M4 8 C 60 12, 120 2, 170 9 S 235 5, 256 8"/></svg>
-<ul class="bullets">
-<li class="rise" style="--d:.25s"><span><b>Location:</b> the lungs.</span></li>
-<li class="rise" style="--d:.35s"><span><b>Mechanism:</b> a <span class="hl">buccal pump</span>. Air enters the mouth cavity through the nostrils, then is swallowed down into the lungs.</span></li>
-<li class="rise" style="--d:.45s"><span><b>Gas exchange:</b> in the lungs, O₂ diffuses into the blood and CO₂ is released to be exhaled.</span></li>
-<li class="rise" style="--d:.55s"><span><b>Importance:</b> used mostly when <span class="hl">active on land</span>.</span></li>
-</ul></div>
+<div class="info-frame rise" style="--d:.2s">
+  <div class="kicker">Method 2</div>
+  <h2 class="rise" style="--d:.1s">Pulmonary Respiration <span class="hl">(Lungs)</span></h2>
+  <svg class="uline" viewBox="0 0 260 14"><path d="M4 8 C 60 12, 120 2, 170 9 S 235 5, 256 8"/></svg>
+  <ul class="bullets">
+    <li class="rise" style="--d:.25s"><span><b>Location:</b> the lungs.</span></li>
+    <li class="rise" style="--d:.35s"><span><b>Mechanism:</b> a <span class="hl">buccal pump</span>. Air enters the mouth cavity through the nostrils, then is swallowed down into the lungs.</span></li>
+    <li class="rise" style="--d:.45s"><span><b>Gas exchange:</b> in the lungs, O₂ diffuses into the blood and CO₂ is released to be exhaled.</span></li>
+    <li class="rise" style="--d:.55s"><span><b>Importance:</b> used mostly when <span class="hl">active on land</span>.</span></li>
+  </ul>
+</div>
 <div class="viz rise" style="--d:.3s" id="pumpViz">
 <svg viewBox="0 0 420 270" data-step="down" id="pump">
 <text class="vl" x="14" y="30">NOSTRILS</text>
@@ -539,16 +581,17 @@ body.zoomed .slide{padding-bottom:84px}
 
 <!-- 5 -->
 <section class="slide"><div class="inner grid g2">
-<div>
-<div class="kicker rise">Method 3</div>
-<h2 class="rise" style="--d:.1s">Buccopharyngeal Respiration <span class="hl">(Mouth)</span></h2>
-<svg class="uline" viewBox="0 0 260 14"><path d="M4 10 C 70 4, 120 12, 175 6 S 230 10, 256 7"/></svg>
-<ul class="bullets">
-<li class="rise" style="--d:.25s"><span><b>Location:</b> the moist lining of the mouth and throat.</span></li>
-<li class="rise" style="--d:.35s"><span><b>Mechanism:</b> the frog constantly gulps air to keep the mouth cavity ventilated.</span></li>
-<li class="rise" style="--d:.45s"><span><b>Gas exchange:</b> directly across the <span class="hl">moist membranes</span> of the mouth.</span></li>
-<li class="rise" style="--d:.55s"><span><b>Importance:</b> helps breathing while <span class="hl">resting</span> on land or in shallow water.</span></li>
-</ul></div>
+<div class="info-frame rise" style="--d:.2s">
+  <div class="kicker">Method 3</div>
+  <h2 class="rise" style="--d:.1s">Buccopharyngeal Respiration <span class="hl">(Mouth)</span></h2>
+  <svg class="uline" viewBox="0 0 260 14"><path d="M4 10 C 70 4, 120 12, 175 6 S 230 10, 256 7"/></svg>
+  <ul class="bullets">
+    <li class="rise" style="--d:.25s"><span><b>Location:</b> the moist lining of the mouth and throat.</span></li>
+    <li class="rise" style="--d:.35s"><span><b>Mechanism:</b> the frog constantly gulps air to keep the mouth cavity ventilated.</span></li>
+    <li class="rise" style="--d:.45s"><span><b>Gas exchange:</b> directly across the <span class="hl">moist membranes</span> of the mouth.</span></li>
+    <li class="rise" style="--d:.55s"><span><b>Importance:</b> helps breathing while <span class="hl">resting</span> on land or in shallow water.</span></li>
+  </ul>
+</div>
 <div class="viz rise" style="--d:.3s">
 <svg viewBox="0 0 420 250">
 <g class="throat"><path d="M30 125 Q210 15 390 125 Q210 235 30 125Z" fill="#ff758f" opacity=".18" stroke="#ff758f" stroke-width="2.5"/></g>
@@ -563,13 +606,13 @@ body.zoomed .slide{padding-bottom:84px}
 
 <!-- 6 -->
 <section class="slide"><div class="inner grid g2">
-<div>
-<div class="kicker rise">Summary Diagram</div>
-<h2 class="rise" style="--d:.1s">One Frog, <span class="hl">Three Surfaces</span></h2>
-<svg class="uline" viewBox="0 0 260 14"><path d="M4 8 C 60 12, 120 2, 170 9 S 235 5, 256 8"/></svg>
-<div class="legend rise" style="--d:.3s"><span><i style="background:var(--o2)"></i>Blue arrows: O₂ entering the body</span><span><i style="background:var(--co2)"></i>Red arrows: CO₂ leaving the body</span></div>
-<div class="take rise" style="--d:.45s"><b>Key takeaway:</b> frogs rely on a combination of skin, lungs, and mouth lining to survive in their amphibious environment.</div>
-<div class="btns rise" style="--d:.55s" id="filter"><button class="chip on" data-f="all">All</button><button class="chip" data-f="skin">Skin</button><button class="chip" data-f="lung">Lungs</button><button class="chip" data-f="mouth">Mouth</button></div>
+<div class="info-frame rise" style="--d:.2s">
+  <div class="kicker">Summary Diagram</div>
+  <h2 class="rise" style="--d:.1s">One Frog, <span class="hl">Three Surfaces</span></h2>
+  <svg class="uline" viewBox="0 0 260 14"><path d="M4 8 C 60 12, 120 2, 170 9 S 235 5, 256 8"/></svg>
+  <div class="legend rise" style="--d:.3s"><span><i style="background:var(--o2)"></i>Blue arrows: O₂ entering the body</span><span><i style="background:var(--co2)"></i>Red arrows: CO₂ leaving the body</span></div>
+  <div class="take rise" style="--d:.45s"><b>Key takeaway:</b> frogs rely on a combination of skin, lungs, and mouth lining to survive in their amphibious environment.</div>
+  <div class="btns rise" style="--d:.55s" id="filter"><button class="chip on" data-f="all">All</button><button class="chip" data-f="skin">Skin</button><button class="chip" data-f="lung">Lungs</button><button class="chip" data-f="mouth">Mouth</button></div>
 </div>
 <div class="viz rise" style="--d:.3s">
 <svg viewBox="0 0 420 270" id="sum">
@@ -587,13 +630,13 @@ body.zoomed .slide{padding-bottom:84px}
 <!-- 7 (Outro) -->
 <section class="slide"><div class="outro-wrap">
 <div class="kicker rise">Presentation Complete</div>
-<h2 class="outro-title rise" style="--d:.1s">ขอบคุณที่ฟัง</h2>
-<p class="outro-sub rise" style="--d:.22s">Gas Exchange in Frogs • Amphibian Respiration</p>
+<h2 class="outro-title rise" style="--d:.1s">thank you</h2>
+<p class="outro-sub info-frame rise" style="--d:.22s; display:inline-block; text-align:left;">Gas Exchange in Frogs • Amphibian Respiration</p>
 <div class="makers-box rise" style="--d:.34s">
 <div class="makers-label">ผู้ทำ</div>
 <div class="makers-grid">
-<div class="maker"><span class="name">Grace</span><span class="no">No.2</span></div>
 <div class="maker"><span class="name">Emmy</span><span class="no">No.4</span></div>
+<div class="maker"><span class="name">Grace</span><span class="no">No.2</span></div>
 <div class="maker"><span class="name">Noolek</span><span class="no">No.14</span></div>
 <div class="maker"><span class="name">Prown</span><span class="no">No.15</span></div>
 </div>
