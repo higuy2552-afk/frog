@@ -82,15 +82,15 @@ body{
 .top{
   display:flex;
   align-items:center;
-  gap:10px;
-  padding:10px clamp(14px,3vw,28px);
+  gap:8px;
+  padding:8px clamp(12px,3vw,28px);
   border-bottom:1px solid var(--line);
   background:var(--bar);
   backdrop-filter:blur(12px);
   position:relative;
   z-index:2
 }
-.top h3{font-family:'Fraunces',Georgia,serif;font-size:15px}
+.top h3{font-family:'Fraunces',Georgia,serif;font-size:15px;white-space:nowrap}
 .top .c{
   margin-left:auto;
   font-size:12px;
@@ -100,8 +100,27 @@ body{
   background:color-mix(in srgb, var(--gold) 12%, transparent);
   padding:4px 10px;
   border-radius:999px;
-  border:1px solid color-mix(in srgb, var(--gold) 28%, transparent)
+  border:1px solid color-mix(in srgb, var(--gold) 28%, transparent);
+  white-space:nowrap
 }
+.zoom-btn{
+  font:600 12px 'Poppins',sans-serif;
+  color:var(--ink);
+  background:color-mix(in srgb, var(--teal) 14%, var(--card));
+  border:1px solid color-mix(in srgb, var(--teal) 35%, var(--line));
+  border-radius:999px;
+  padding:6px 12px;
+  min-height:34px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  white-space:nowrap;
+  transition:.2s
+}
+.zoom-btn:hover{border-color:var(--teal);background:color-mix(in srgb, var(--teal) 24%, var(--card))}
+.zoom-btn:active{transform:scale(.95)}
+
 .deck{flex:1;position:relative;z-index:1;min-height:0}
 .slide{
   position:absolute;
@@ -109,7 +128,7 @@ body{
   overflow-y:auto;
   overflow-x:hidden;
   display:flex;
-  padding:clamp(16px,3vw,40px) clamp(16px,4vw,52px);
+  padding:clamp(14px,3vw,40px) clamp(16px,4vw,52px);
   opacity:0;
   visibility:hidden;
   transform:translateX(30px) scale(.98);
@@ -319,8 +338,75 @@ h2{font-size:clamp(24px,3.8vw,46px);font-weight:700}
 }
 .nav:hover{border-color:var(--teal);background:var(--card-hover)}
 .nav:active{transform:scale(.95)}
+
+/* Zoom / Focus Mode (ซ่อนหัวเว็บและแถบล่าง มีลูกศรลอยด้านล่าง) */
+.zoom-arrows{
+  display:none;
+  position:fixed;
+  left:50%;
+  bottom:max(14px, env(safe-area-inset-bottom, 14px));
+  transform:translateX(-50%);
+  z-index:30;
+  align-items:center;
+  gap:10px;
+  padding:8px 12px;
+  border-radius:999px;
+  background:var(--bar);
+  border:1px solid var(--line);
+  backdrop-filter:blur(14px);
+  box-shadow:0 12px 30px rgba(0,0,0,.28)
+}
+.z-arr{
+  width:42px;
+  height:42px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--ink);
+  font:700 18px/1 'Poppins',sans-serif;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transition:.2s
+}
+.z-arr:hover{border-color:var(--teal);background:var(--card-hover)}
+.z-arr:active{transform:scale(.92)}
+.z-info{
+  font-size:12px;
+  font-weight:600;
+  color:var(--gold);
+  padding:0 6px;
+  letter-spacing:.8px;
+  white-space:nowrap
+}
+.z-exit{
+  font:600 12px 'Poppins',sans-serif;
+  color:#051812;
+  background:linear-gradient(135deg,var(--green),var(--teal));
+  border:none;
+  border-radius:999px;
+  padding:0 14px;
+  height:40px;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:.2s
+}
+.z-exit:active{transform:scale(.95)}
+
+body.zoomed .top,
+body.zoomed .controls{display:none}
+body.zoomed .zoom-arrows{display:flex}
+body.zoomed .slide{padding-bottom:84px}
+
 @media(max-width:900px){.g2{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.top .t{display:none}.uline{width:150px}}
-@media(max-width:560px){.makers-grid{grid-template-columns:1fr}.nav{padding:11px 16px}.dot{width:8px;height:8px}.dot.on{width:20px}}
+@media(max-width:560px){
+  .makers-grid{grid-template-columns:1fr}
+  .nav{padding:11px 15px}
+  .dot{width:8px;height:8px}
+  .dot.on{width:20px}
+  .zoom-btn{padding:6px 10px;font-size:11px}
+}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -335,9 +421,15 @@ h2{font-size:clamp(24px,3.8vw,46px);font-weight:700}
 </linearGradient>
 </defs></svg>
 <div class="spores" id="spores"></div>
-<div class="app">
+<div class="app" id="app">
 <div class="progress"><b id="bar"></b></div>
-<header class="top"><span style="font-size:22px">🐸</span><h3>Gas Exchange in Frogs</h3><span class="t" style="font-size:11px;color:var(--muted);letter-spacing:2px;margin-left:8px">AMPHIBIAN RESPIRATION</span><span class="c" id="ctr">01 / 07</span></header>
+<header class="top">
+  <span style="font-size:20px">🐸</span>
+  <h3>Gas Exchange in Frogs</h3>
+  <span class="t" style="font-size:11px;color:var(--muted);letter-spacing:2px;margin-left:6px">AMPHIBIAN RESPIRATION</span>
+  <span class="c" id="ctr">01 / 07</span>
+  <button class="zoom-btn" id="zoomBtn" type="button" aria-label="Full screen zoom mode">⛶ ซูมเต็ม</button>
+</header>
 <main class="deck" id="deck">
 
 <!-- 1 -->
@@ -482,7 +574,7 @@ h2{font-size:clamp(24px,3.8vw,46px);font-weight:700}
 <!-- 7 (Outro) -->
 <section class="slide"><div class="outro-wrap">
 <div class="kicker rise">Presentation Complete</div>
-<h2 class="outro-title rise" style="--d:.1s">thank you</h2>
+<h2 class="outro-title rise" style="--d:.1s">ขอบคุณที่ฟัง</h2>
 <p class="outro-sub rise" style="--d:.22s">Gas Exchange in Frogs • Amphibian Respiration</p>
 <div class="makers-box rise" style="--d:.34s">
 <div class="makers-label">ผู้ทำ</div>
@@ -498,23 +590,64 @@ h2{font-size:clamp(24px,3.8vw,46px);font-weight:700}
 </main>
 <nav class="controls"><button class="nav" id="prev">← Prev</button><div class="dots" id="dots"></div><button class="nav" id="next">Next →</button></nav>
 </div>
+
+<!-- Floating arrows when zoomed -->
+<div class="zoom-arrows" id="zoomArrows" aria-label="Zoomed slide navigation">
+  <button class="z-arr" id="zPrev" type="button" aria-label="Previous slide">←</button>
+  <span class="z-info" id="zCtr">01 / 07</span>
+  <button class="z-arr" id="zNext" type="button" aria-label="Next slide">→</button>
+  <button class="z-exit" id="zExit" type="button" aria-label="Exit zoom mode">✕ ออก</button>
+</div>
+
 <script>
-const slides=[...document.querySelectorAll('.slide')],dots=document.getElementById('dots'),bar=document.getElementById('bar'),ctr=document.getElementById('ctr');
-let cur=0;
+const slides=[...document.querySelectorAll('.slide')],dots=document.getElementById('dots'),bar=document.getElementById('bar'),ctr=document.getElementById('ctr'),zCtr=document.getElementById('zCtr');
+const app=document.getElementById('app'),zoomBtn=document.getElementById('zoomBtn');
+let cur=0,isZoomed=false;
 slides.forEach((_,i)=>{const d=document.createElement('button');d.className='dot';d.setAttribute('aria-label','Slide '+(i+1));d.onclick=()=>go(i);dots.appendChild(d)});
 function go(n){
   cur=Math.max(0,Math.min(slides.length-1,n));
   slides.forEach((s,i)=>{s.classList.toggle('active',i===cur);s.classList.toggle('past',i<cur);if(i===cur)s.scrollTop=0});
   [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
   bar.style.width=((cur+1)/slides.length*100)+'%';
-  ctr.textContent=String(cur+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+  const label=String(cur+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+  ctr.textContent=label;
+  zCtr.textContent=label;
   document.getElementById('prev').style.opacity=cur===0?.4:1;
   document.getElementById('next').style.opacity=cur===slides.length-1?.4:1;
+  document.getElementById('zPrev').style.opacity=cur===0?.4:1;
+  document.getElementById('zNext').style.opacity=cur===slides.length-1?.4:1;
 }
+
+async function setZoom(enable){
+  isZoomed=enable;
+  document.body.classList.toggle('zoomed',isZoomed);
+  zoomBtn.textContent=isZoomed?'✕ ย่อ':'⛶ ซูมเต็ม';
+  try{
+    if(isZoomed && !document.fullscreenElement && app.requestFullscreen){
+      await app.requestFullscreen();
+    }else if(!isZoomed && document.fullscreenElement && document.exitFullscreen){
+      await document.exitFullscreen();
+    }
+  }catch(_){}
+}
+zoomBtn.onclick=()=>setZoom(!isZoomed);
+document.getElementById('zExit').onclick=()=>setZoom(false);
+document.addEventListener('fullscreenchange',()=>{
+  if(!document.fullscreenElement && isZoomed){
+    // คงโหมดซูมซ่อนแถบไว้จนกว่าจะกดปุ่ม ✕ ออก เพื่อความสะดวกในเบราว์เซอร์ที่บังคับออก fullscreen
+  }
+});
+
 document.getElementById('next').onclick=()=>go(cur+1);
 document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('zNext').onclick=()=>go(cur+1);
+document.getElementById('zPrev').onclick=()=>go(cur-1);
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
-addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1)});
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(cur+1)}
+  if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+  if(e.key==='Escape'&&isZoomed)setZoom(false);
+});
 // swipe (horizontal only, so vertical scrolling still works)
 let sx=0,sy=0;
 addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
